@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "coffee-catalog-api-collection",
+    "name": "Coffee Catalog API",
+    "description": "Collection untuk testing semua endpoint Coffee Catalog API (Vercel + Aiven MySQL). Ganti {{base_url}} dengan domain Vercel Anda setelah deploy.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://coffee-catalog-api.vercel.app",
+      "type": "string",
+      "description": "Ganti dengan URL Vercel Anda setelah deploy. Untuk lokal: http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔌 Ping - Test Koneksi Database",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/ping.php",
+          "host": ["{{base_url}}"],
+          "path": ["api", "ping.php"]
+        },
+        "description": "Test apakah server PHP bisa terhubung ke Aiven MySQL dengan SSL."
+      }
+    },
+    {
+      "name": "📖 Terjemahan - GET Semua",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/terjemahan.php",
+          "host": ["{{base_url}}"],
+          "path": ["api", "terjemahan.php"]
+        },
+        "description": "Mengambil semua data terjemahan kopi dari database."
+      }
+    },
+    {
+      "name": "📖 Terjemahan - GET by id_api",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/terjemahan.php?id=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "terjemahan.php"],
+          "query": [
+            {
+              "key": "id",
+              "value": "1",
+              "description": "id_api dari Sample APIs Coffee (e.g. 1=Black, 2=Latte)"
+            }
+          ]
+        },
+        "description": "Mengambil satu terjemahan kopi berdasarkan id_api dari Sample APIs Coffee."
+      }
+    },
+    {
+      "name": "⭐ Favorit - GET Semua",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/favorit.php",
+          "host": ["{{base_url}}"],
+          "path": ["api", "favorit.php"]
+        },
+        "description": "Mengambil semua data kopi yang sudah ditandai sebagai favorit."
+      }
+    },
+    {
+      "name": "⭐ Favorit - POST Tambah Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_api\": 3,\n  \"nama\": \"Cappuccino\",\n  \"image\": \"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Cappuccino_at_Sightglass_Coffee.jpg/640px-Cappuccino_at_Sightglass_Coffee.jpg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/favorit.php",
+          "host": ["{{base_url}}"],
+          "path": ["api", "favorit.php"]
+        },
+        "description": "Menambahkan kopi baru ke daftar favorit. Field id_api dan nama wajib diisi."
+      }
+    },
+    {
+      "name": "⭐ Favorit - PUT Update Catatan & Rating",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"catatan\": \"Enak banget, cocok untuk sore hari!\",\n  \"rating\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/favorit.php?id=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "favorit.php"],
+          "query": [
+            {
+              "key": "id",
+              "value": "1",
+              "description": "id (primary key) dari tabel favorit, bukan id_api"
+            }
+          ]
+        },
+        "description": "Mengupdate catatan dan rating dari favorit yang sudah ada. Rating harus antara 1 dan 5."
+      }
+    },
+    {
+      "name": "⭐ Favorit - DELETE Hapus",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/favorit.php?id=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "favorit.php"],
+          "query": [
+            {
+              "key": "id",
+              "value": "1",
+              "description": "id (primary key) dari tabel favorit yang ingin dihapus"
+            }
+          ]
+        },
+        "description": "Menghapus satu data favorit berdasarkan id."
+      }
+    }
+  ]
+}
