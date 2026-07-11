@@ -27,26 +27,15 @@ try {
     ];
 
     // ============================================================
-    // ICED COFFEE — Kirim data dari sampleapis.com/coffee/iced
-    // untuk mendapatkan ID yang akurat. Sementara ini menggunakan
-    // ID yang umum diketahui dari endpoint iced.
+    // ICED COFFEE — ID dan nama sesuai data asli sampleapis.com/coffee/iced
     // ============================================================
     $icedCoffees = [
-        [1,  'Iced Coffee',          'Kopi yang diseduh panas lalu didinginkan dengan es batu — segar, ringan, dan pas untuk cuaca panas.'],
-        [2,  'Iced Espresso',        'Shot espresso yang disajikan langsung di atas es batu, menghadirkan rasa kopi kuat dengan sensasi dingin yang menyegarkan.'],
-        [3,  'Cold Brew',            'Kopi yang diseduh dengan air dingin selama 12–24 jam, menghasilkan rasa halus, manis alami, dan rendah tingkat keasaman.'],
-        [4,  'Frappe',               'Minuman kopi dingin khas Yunani yang dicampur es, susu, dan gula lalu diblender hingga berbusa lembut.'],
-        [5,  'Iced Mocha',           'Perpaduan espresso, susu, cokelat, dan es batu — minuman dingin manis dengan sentuhan kopi dan cokelat yang seimbang.'],
-        [6,  'Iced Latte',           'Espresso yang dipadukan dengan susu dingin dan es batu. Versi menyegarkan dari latte klasik.'],
-        [7,  'Iced Americano',       'Espresso yang dilarutkan dengan air dingin dan es batu, menghasilkan rasa kopi yang bersih dan tidak terlalu berat.'],
-        [8,  'Iced Macchiato',       'Susu dingin dan es yang dituangi shot espresso dari atas, menciptakan gradasi warna yang cantik sekaligus rasa yang khas.'],
-        [9,  'Iced Cappuccino',      'Versi dingin dari cappuccino dengan espresso, susu dingin, dan busa dingin di atasnya — segar dan ringan.'],
-        [10, 'Mazagran',             'Minuman kopi dingin bersejarah asal Aljazair, dicampur air lemon atau jeruk nipis untuk sensasi rasa yang unik dan menyegarkan.'],
-        [11, 'Nitro Cold Brew',      'Cold brew yang diinfus gas nitrogen, menghasilkan tekstur creamy menyerupai bir stout tanpa tambahan susu sama sekali.'],
-        [12, 'Japanese Iced Coffee', 'Kopi yang diseduh langsung di atas es batu dengan metode pour-over, mengunci aroma dan kesegaran kopi secara instan.'],
-        [13, 'Shakerato',            'Espresso yang dikocok bersama es dalam cocktail shaker hingga berbusa — sajian kopi dingin elegan khas Italia.'],
-        [14, 'Vietnamese Iced Coffee','Kopi Vietnam yang diseduh dengan phin filter, dipadukan susu kental manis dan es — manis, kuat, dan sangat memanjakan lidah.'],
-        [15, 'Freddo Espresso',      'Espresso khas Yunani yang diblender bersama es hingga menghasilkan busa dingin lembut. Favorit di musim panas.'],
+        [1, 'Iced Coffee',   'Kopi yang diseduh panas lalu didinginkan dengan es batu — segar, ringan, dan pas untuk cuaca panas. Bisa ditambah susu, krim, atau pemanis sesuai selera.'],
+        [2, 'Iced Espresso', 'Shot espresso yang disajikan langsung di atas es batu. Bisa dinikmati polos atau dengan tambahan susu dan krim — sensasi dingin yang menyegarkan.'],
+        [3, 'Cold Brew',     'Kopi yang direndam dalam air dingin selama 6–36 jam tergantung kekuatan yang diinginkan. Menghasilkan rasa halus, manis alami, dan rendah keasaman.'],
+        [4, 'Frappuccino',   'Minuman kopi blended khas Starbucks yang disajikan dengan whipped cream dan sirup di atasnya. Manis, creamy, dan sangat menyegarkan.'],
+        [5, 'Nitro',         'Cold brew yang diinfus dengan gelembung nitrogen, menghasilkan tekstur creamy menyerupai Guinness — disajikan langsung dari tap nitro.'],
+        [6, 'Mazagran',      'Minuman kopi unik perpaduan espresso, lemon, gula, dan kadang rum. Kombinasi rasa yang tidak biasa namun sangat menyegarkan.'],
     ];
 
     // Hapus data terjemahan lama
