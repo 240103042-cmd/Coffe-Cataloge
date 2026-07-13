@@ -14,11 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 require_once __DIR__ . '/../config/database.php';
 
 try {
-    $db = new Database();
-    $conn = $db->getConnection();
-    
     // Pastikan tabel users ada
-    $conn->exec("CREATE TABLE IF NOT EXISTS users (
+    $pdo->exec("CREATE TABLE IF NOT EXISTS users (
         id INT AUTO_INCREMENT PRIMARY KEY,
         username VARCHAR(50) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
@@ -39,7 +36,7 @@ try {
 
     if ($action === 'register') {
         // Cek apakah username sudah ada
-        $check = $conn->prepare("SELECT id FROM users WHERE username = ?");
+        $check = $pdo->prepare("SELECT id FROM users WHERE username = ?");
         $check->execute([$username]);
         if ($check->rowCount() > 0) {
             http_response_code(409);
@@ -49,10 +46,10 @@ try {
 
         // Hash password dan simpan
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $conn->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
+        $stmt = $pdo->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
         
         if ($stmt->execute([$username, $hashed_password])) {
-            $user_id = $conn->lastInsertId();
+            $user_id = $pdo->lastInsertId();
             http_response_code(201);
             echo json_encode(["status" => true, "message" => "Registrasi berhasil", "user_id" => $user_id, "username" => $username]);
         } else {
@@ -61,7 +58,7 @@ try {
         }
     } 
     else if ($action === 'login') {
-        $stmt = $conn->prepare("SELECT id, username, password FROM users WHERE username = ?");
+        $stmt = $pdo->prepare("SELECT id, username, password FROM users WHERE username = ?");
         $stmt->execute([$username]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
