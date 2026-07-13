@@ -43,6 +43,21 @@ function getValidatedId(): int {
     return intval($id);
 }
 
+// Pastikan tabel favorit memiliki kolom user_id (Migration on the fly)
+try {
+    $pdo->exec("ALTER TABLE favorit ADD COLUMN user_id INT DEFAULT 0 AFTER id");
+} catch (Exception $e) {
+    // Abaikan error jika kolom sudah ada
+}
+
+// Helper: ambil user_id dari request (GET params atau POST/PUT body)
+function getUserId($method, $input = null) {
+    if ($method === 'GET') {
+        return isset($_GET['user_id']) ? intval($_GET['user_id']) : 0;
+    }
+    return isset($input['user_id']) ? intval($input['user_id']) : 0;
+}
+
 try {
     switch ($method) {
 
@@ -50,7 +65,9 @@ try {
         // GET - List semua favorit
         // =============================================
         case 'GET':
-            $stmt = $pdo->query("SELECT * FROM favorit ORDER BY created_at DESC");
+            $user_id = getUserId('GET');
+            $stmt = $pdo->prepare("SELECT * FROM favorit WHERE user_id = ? ORDER BY created_at DESC");
+            $stmt->execute([$user_id]);
             $data = $stmt->fetchAll();
             respond(200, 'success', 'Berhasil mengambil semua data favorit.', $data);
             break;
@@ -71,20 +88,21 @@ try {
             }
 
             $id_api = intval($input['id_api']);
+            $user_id = getUserId('POST', $input);
             $nama   = trim($input['nama']);
             $image  = isset($input['image']) ? trim($input['image']) : null;
 
-            // Cek apakah id_api sudah ada di favorit
-            $check = $pdo->prepare("SELECT id FROM favorit WHERE id_api = ?");
-            $check->execute([$id_api]);
+            // Cek apakah id_api sudah ada di favorit untuk user ini
+            $check = $pdo->prepare("SELECT id FROM favorit WHERE id_api = ? AND user_id = ?");
+            $check->execute([$id_api, $user_id]);
             if ($check->fetch()) {
                 respond(409, 'error', 'Kopi dengan id_api=' . $id_api . ' sudah ada di daftar favorit.');
             }
 
             $stmt = $pdo->prepare(
-                "INSERT INTO favorit (id_api, nama, image) VALUES (?, ?, ?)"
+                "INSERT INTO favorit (user_id, id_api, nama, image) VALUES (?, ?, ?, ?)"
             );
-            $stmt->execute([$id_api, $nama, $image]);
+            $stmt->execute([$user_id, $id_api, $nama, $image]);
             $newId = $pdo->lastInsertId();
 
             respond(201, 'success', 'Favorit berhasil ditambahkan.', ['id' => $newId]);
