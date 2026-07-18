@@ -1,0 +1,50 @@
+[
+  {
+    "id": 101,
+    "title": "Kopi Luwak",
+    "description": "Kopi eksotis dari Indonesia yang diproses melalui fermentasi alami di dalam saluran pencernaan musang luwak. Memiliki profil rasa yang sangat halus, rendah asam, dan aroma karamel yang khas.",
+    "ingredients": [
+      "Biji Kopi Arabika/Robusta Pilihan",
+      "Proses Luwak Alami"
+    ],
+    "image": "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": 102,
+    "title": "Kopi Gayo",
+    "description": "Berasal dari dataran tinggi Gayo, Aceh. Kopi Arabika ini terkenal di seluruh dunia karena keharumannya yang tajam, kekentalan (body) yang pas, dan sentuhan rasa rempah (spicy) yang unik.",
+    "ingredients": [
+      "100% Arabika Gayo"
+    ],
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": 103,
+    "title": "Kopi Toraja",
+    "description": "Kopi dari pegunungan Toraja, Sulawesi Selatan. Memiliki karakteristik rasa tanah (earthy) yang kaya, keasaman rendah, dan jejak rasa cokelat hitam atau herbal di setiap sesapannya.",
+    "ingredients": [
+      "Biji Kopi Arabika Toraja"
+    ],
+    "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": 104,
+    "title": "Kopi Tubruk",
+    "description": "Cara penyeduhan tradisional Indonesia di mana bubuk kopi halus dicampur langsung dengan air mendidih tanpa disaring. Menghasilkan rasa yang sangat pekat, kuat, dan otentik.",
+    "ingredients": [
+      "Kopi Bubuk Halus Lokal",
+      "Air Mendidih",
+      "Gula (Opsional)"
+    ],
+    "image": "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    "id": 105,
+    "title": "Kopi Kintamani",
+    "description": "Kopi Bali Kintamani terkenal dengan metode tanam subak (sistem irigasi tradisional). Memiliki ciri khas rasa buah jeruk (citrusy) yang segar dan tingkat keasaman yang cukup tinggi.",
+    "ingredients": [
+      "Arabika Kintamani Bali"
+    ],
+    "image": "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&q=80&w=800"
+  }
+]
