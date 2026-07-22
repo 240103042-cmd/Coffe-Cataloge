@@ -10,11 +10,11 @@
 -- ============================================================
 
 -- [1] Buat dan pilih database
-CREATE DATABASE IF NOT EXISTS coffee_catalog
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE coffee_catalog;
+-- (Sudah dibuat oleh admin, tidak perlu dijalankan lagi)
+-- CREATE DATABASE IF NOT EXISTS coffee_catalog
+--     CHARACTER SET utf8mb4
+--     COLLATE utf8mb4_unicode_ci;
+-- USE coffee_catalog;
 
 -- ============================================================
 -- TABEL 1: users
