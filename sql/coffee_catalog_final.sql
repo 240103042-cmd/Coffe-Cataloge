@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS terjemahan_kopi (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Index untuk mempercepat lookup berdasarkan id_api
-CREATE INDEX IF NOT EXISTS idx_terjemahan_id_api ON terjemahan_kopi(id_api);
+CREATE INDEX idx_terjemahan_id_api ON terjemahan_kopi(id_api);
 
 -- ============================================================
 -- TABEL 3: favorit
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS favorit (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Index untuk query favorit by user
-CREATE INDEX IF NOT EXISTS idx_favorit_user_id ON favorit(user_id);
+CREATE INDEX idx_favorit_user_id ON favorit(user_id);
 
 -- ============================================================
 -- DATA AWAL (SEEDING) - Terjemahan Kopi
