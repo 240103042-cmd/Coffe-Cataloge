@@ -3,28 +3,27 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 
-// Menyertakan file konfigurasi database
 require_once __DIR__ . '/../config/database.php';
 
 try {
-    // Mengeksekusi query ringan untuk test koneksi
     $stmt = $pdo->query("SELECT 1 as is_alive");
     $result = $stmt->fetch();
     
     if ($result['is_alive'] == 1) {
         echo json_encode([
             'status' => 'success',
-            'message' => 'Berhasil terkoneksi ke Aiven MySQL dengan SSL!',
+            'message' => 'Database terkoneksi!',
             'timestamp' => date('Y-m-d H:i:s')
         ]);
     } else {
-        throw new Exception("Query test gagal dieksekusi.");
+        throw new Exception("Query test gagal.");
     }
 } catch (Exception $e) {
     http_response_code(500);
+    error_log('Ping failed: ' . $e->getMessage());
     echo json_encode([
         'status' => 'error',
-        'message' => 'Koneksi database gagal: ' . $e->getMessage()
+        'message' => 'Koneksi database gagal.'
     ]);
 }
 ?>

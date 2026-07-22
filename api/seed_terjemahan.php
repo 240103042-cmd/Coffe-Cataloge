@@ -1,4 +1,12 @@
 <?php
+// Proteksi: hanya bisa diakses dari localhost
+$allowed_ips = ['127.0.0.1', '::1'];
+if (!in_array($_SERVER['REMOTE_ADDR'], $allowed_ips)) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 'error', 'message' => 'Akses ditolak. Hanya bisa diakses dari server.']);
+    exit;
+}
 // api/seed_terjemahan.php
 // Script untuk menambahkan terjemahan bahasa Indonesia untuk SEMUA kopi
 // ID disesuaikan dengan data ASLI dari sampleapis.com/coffee

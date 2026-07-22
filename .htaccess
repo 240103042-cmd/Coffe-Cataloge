@@ -1,0 +1,33 @@
+# Aktifkan URL Rewriting
+RewriteEngine On
+
+# =============================================
+# PROTEKSI FILE SENSITIF
+# =============================================
+# Blokir akses ke .env
+<Files ".env">
+    Require all denied
+</Files>
+
+# Blokir akses ke .env.example
+<Files ".env.example">
+    Require all denied
+</Files>
+
+# Blokir akses ke ca.pem
+<Files "ca.pem">
+    Require all denied
+</Files>
+
+# Blokir akses ke file SQL
+<FilesMatch "\.(sql)$">
+    Require all denied
+</FilesMatch>
+
+# =============================================
+# URL REWRITING (menggantikan vercel.json)
+# =============================================
+# Supaya /api/auth bisa diakses tanpa .php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.+)$ api/$1.php [L,QSA]

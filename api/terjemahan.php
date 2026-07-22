@@ -74,9 +74,10 @@ try {
 
 } catch (PDOException $e) {
     http_response_code(500);
+    error_log('Terjemahan error: ' . $e->getMessage());
     echo json_encode([
         'status'  => 'error',
-        'message' => 'Kesalahan pada server: ' . $e->getMessage(),
+        'message' => 'Terjadi kesalahan pada server. Silakan coba lagi nanti.',
         'data'    => null
     ]);
 }

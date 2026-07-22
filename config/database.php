@@ -1,13 +1,27 @@
 <?php
 // config/database.php
+// =====================================================
+// KONFIGURASI DATABASE — Membaca dari file .env
+// =====================================================
 
-// Membaca kredensial dari environment variable (Vercel env)
-$host = getenv('DB_HOST');
-$port = getenv('DB_PORT');
-$dbname = getenv('DB_NAME');
-$user = getenv('DB_USER');
-$pass = getenv('DB_PASS');
-$ssl_ca = getenv('DB_SSL_CA'); // Sertifikat CA untuk Aiven
+// Baca .env file
+$envFile = __DIR__ . '/../.env';
+if (file_exists($envFile)) {
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (str_starts_with(trim($line), '#')) continue;
+        $parts = explode('=', $line, 2);
+        if (count($parts) === 2) {
+            $_ENV[trim($parts[0])] = trim($parts[1]);
+        }
+    }
+}
+
+$host   = $_ENV['DB_HOST']   ?? '127.0.0.1';
+$port   = $_ENV['DB_PORT']   ?? '3306';
+$dbname = $_ENV['DB_NAME']   ?? 'coffee_catalog';
+$user   = $_ENV['DB_USER']   ?? 'root';
+$pass   = $_ENV['DB_PASS']   ?? '';
 
 $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 
@@ -17,22 +31,20 @@ $options = [
     PDO::ATTR_EMULATE_PREPARES   => false,
 ];
 
-// Opsi SSL (Wajib untuk Aiven MySQL)
-if (!empty($ssl_ca)) {
-    // Pada Vercel, kita bisa mengatur path ini agar mengarah ke file ca.pem
-    // Pastikan path sesuai dengan tempat Anda menaruh file ca.pem di repo
-    $options[PDO::MYSQL_ATTR_SSL_CA] = __DIR__ . '/../' . $ssl_ca;
-    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+// SSL hanya jika diperlukan (untuk Aiven/cloud)
+$sslCa = $_ENV['DB_SSL_CA'] ?? '';
+if (!empty($sslCa) && file_exists(__DIR__ . '/../' . $sslCa)) {
+    $options[PDO::MYSQL_ATTR_SSL_CA] = __DIR__ . '/../' . $sslCa;
 }
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
     http_response_code(500);
+    error_log('Database connection failed: ' . $e->getMessage());
     echo json_encode([
-        'error' => 'Koneksi database gagal',
-        'message' => 'Cek konfigurasi DB Aiven dan pastikan environment variables ter-set dengan benar.',
-        'detail_error' => $e->getMessage()
+        'status'  => 'error',
+        'message' => 'Koneksi database gagal. Hubungi administrator.'
     ]);
     exit;
 }

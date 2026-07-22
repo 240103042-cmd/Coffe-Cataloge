@@ -14,20 +14,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 require_once __DIR__ . '/../config/database.php';
 
 try {
-    // Pastikan tabel users ada
-    $pdo->exec("CREATE TABLE IF NOT EXISTS users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        username VARCHAR(50) UNIQUE NOT NULL,
-        password VARCHAR(255) NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )");
-
     $action = isset($_GET['action']) ? $_GET['action'] : '';
     $data = json_decode(file_get_contents("php://input"));
     
     if (!$data || empty($data->username) || empty($data->password)) {
         http_response_code(400);
-        echo json_encode(["status" => false, "message" => "Username dan password harus diisi."]);
+        echo json_encode(["status" => "error", "message" => "Username dan password harus diisi."]);
         exit();
     }
 
@@ -40,7 +32,7 @@ try {
         $check->execute([$username]);
         if ($check->rowCount() > 0) {
             http_response_code(409);
-            echo json_encode(["status" => false, "message" => "Username sudah digunakan."]);
+            echo json_encode(["status" => "error", "message" => "Username sudah digunakan."]);
             exit();
         }
 
@@ -51,10 +43,10 @@ try {
         if ($stmt->execute([$username, $hashed_password])) {
             $user_id = $pdo->lastInsertId();
             http_response_code(201);
-            echo json_encode(["status" => true, "message" => "Registrasi berhasil", "user_id" => $user_id, "username" => $username]);
+            echo json_encode(["status" => "success", "message" => "Registrasi berhasil", "user_id" => (int)$user_id, "username" => $username]);
         } else {
             http_response_code(500);
-            echo json_encode(["status" => false, "message" => "Gagal registrasi."]);
+            echo json_encode(["status" => "error", "message" => "Gagal registrasi."]);
         }
     } 
     else if ($action === 'login') {
@@ -64,18 +56,19 @@ try {
 
         if ($user && password_verify($password, $user['password'])) {
             http_response_code(200);
-            echo json_encode(["status" => true, "message" => "Login berhasil", "user_id" => $user['id'], "username" => $user['username']]);
+            echo json_encode(["status" => "success", "message" => "Login berhasil", "user_id" => (int)$user['id'], "username" => $user['username']]);
         } else {
             http_response_code(401);
-            echo json_encode(["status" => false, "message" => "Username atau password salah."]);
+            echo json_encode(["status" => "error", "message" => "Username atau password salah."]);
         }
     } 
     else {
         http_response_code(400);
-        echo json_encode(["status" => false, "message" => "Aksi tidak valid (gunakan action=login atau action=register)."]);
+        echo json_encode(["status" => "error", "message" => "Aksi tidak valid (gunakan action=login atau action=register)."]);
     }
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(["status" => false, "message" => "Database error: " . $e->getMessage()]);
+    error_log('Auth error: ' . $e->getMessage());
+    echo json_encode(["status" => "error", "message" => "Terjadi kesalahan pada server. Silakan coba lagi nanti."]);
 }
 ?>

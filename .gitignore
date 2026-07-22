@@ -2,4 +2,8 @@
 node_modules/
 vendor/
 .DS_Store
+ca.pem
+
+# Ignore log files tapi tetap track folder logs/
 *.log
+!logs/README.md

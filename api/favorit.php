@@ -43,12 +43,6 @@ function getValidatedId(): int {
     return intval($id);
 }
 
-// Pastikan tabel favorit memiliki kolom user_id (Migration on the fly)
-try {
-    $pdo->exec("ALTER TABLE favorit ADD COLUMN user_id INT DEFAULT 0 AFTER id");
-} catch (Exception $e) {
-    // Abaikan error jika kolom sudah ada
-}
 
 // Helper: ambil user_id dari request (GET params atau POST/PUT body)
 function getUserId($method, $input = null) {
@@ -181,6 +175,7 @@ try {
     }
 
 } catch (PDOException $e) {
-    respond(500, 'error', 'Kesalahan pada server: ' . $e->getMessage());
+    error_log('Favorit error: ' . $e->getMessage());
+    respond(500, 'error', 'Terjadi kesalahan pada server. Silakan coba lagi nanti.');
 }
 ?>
